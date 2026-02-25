@@ -1,32 +1,37 @@
 """
-Обробник команди /start.
+Обробник команди /start та виклику по слову "бот".
 
-Відповідає за перше знайомство користувача з ботом.
-Надсилає привітальне повідомлення з головним меню.
+Відповідає за перше взаємодію користувача з ботом.
 """
 
 from aiogram import Router, F
 from aiogram.filters import CommandStart
-from aiogram.types import Message, CallbackQuery
+from aiogram.types import Message
 
 from keyboards import get_main_menu_kb
 
-# Кожен модуль-обробник має власний роутер
 router = Router(name="start")
 
 
 @router.message(CommandStart())
 async def cmd_start(message: Message) -> None:
-    """
-    Обробник команди /start.
-    
-    Вітає користувача та відображає головне меню.
-    """
+    """Обробник команди /start — показати головне меню."""
     await message.answer(
         text=(
-            f"👋 Привіт, <b>{message.from_user.full_name}</b>!\n\n"
-            "Ласкаво просимо до боту групи <b>Kra4ka</b> 🎉\n\n"
-            "Обери дію з меню нижче:"
+            "🏠 <b>Головне меню</b>\n\n"
+            "Обери дію:"
+        ),
+        reply_markup=get_main_menu_kb(),
+    )
+
+
+@router.message(F.text.lower() == "бот")
+async def trigger_bot(message: Message) -> None:
+    """Виклик меню по слову 'бот'."""
+    await message.answer(
+        text=(
+            "🏠 <b>Головне меню</b>\n\n"
+            "Обери дію:"
         ),
         reply_markup=get_main_menu_kb(),
     )

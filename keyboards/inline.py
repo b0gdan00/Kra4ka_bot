@@ -39,6 +39,12 @@ def get_main_menu_kb() -> InlineKeyboardMarkup:
     )
     builder.row(
         InlineKeyboardButton(
+            text="🧩 Модулі",
+            callback_data="menu:modules",
+        ),
+    )
+    builder.row(
+        InlineKeyboardButton(
             text="❓ Допомога",
             callback_data="menu:help",
         ),

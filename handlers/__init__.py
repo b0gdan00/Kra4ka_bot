@@ -21,6 +21,7 @@ from aiogram import Router
 # Імпорт роутерів з модулів
 from handlers.start import router as start_router
 from handlers.menu import router as menu_router
+from handlers.modules import router as modules_router
 
 
 def register_all_routers(main_router: Router) -> None:
@@ -35,6 +36,7 @@ def register_all_routers(main_router: Router) -> None:
     main_router.include_routers(
         start_router,
         menu_router,
+        modules_router,
         # 👇 Додавайте нові роутери сюди:
         # my_feature_router,
     )
